@@ -1,0 +1,26 @@
+services:
+  openldap:
+    image: vegardit/openldap:latest
+    container_name: openldap
+    hostname: ldap.almitel.lan
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      LDAP_INIT_ORG_DN: "dc=almitel,dc=lan"
+      LDAP_INIT_ORG_NAME: "AlmiTel"
+      LDAP_INIT_ROOT_USER_DN: "cn=admin,dc=almitel,dc=lan"
+      # Fase 3: TLS obligatorio (LDAPS en 636 y StartTLS en 389)
+      LDAP_TLS_ENABLED: "true"
+      LDAP_LDAPS_ENABLED: "true"
+      LDAP_TLS_VERIFY_CLIENT: "never"
+    ports:
+      - "389:389"
+      - "636:636"
+    volumes:
+      - ldap_var:/var/lib/ldap
+      - ldap_etc:/etc/ldap/slapd.d
+      - ./certs:/run/secrets/ldap:ro
+
+volumes:
+  ldap_var:
+  ldap_etc:
