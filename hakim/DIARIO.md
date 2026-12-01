@@ -1,1 +1,2 @@
 - 01/12: Arreglado AVX (VBS de Windows). MongoDB replica set de 3 nodos con keyfile, usuario rocketchat y prueba de failover OK
+- 01/12: Rocket.chat 8.5.0 con MongoDB. Login con LDAP (LDAPS + grupo chat-users) configurado por script. Arreglados ppolicy, Base DN y 2FA por email

@@ -1,0 +1,18 @@
+services:
+  rocketchat:
+    image: registry.rocket.chat/rocketchat/rocket.chat:8.5.0
+    container_name: rocketchat
+    hostname: rocketchat
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "3000"
+      DEPLOY_METHOD: docker
+    ports:
+      # Temporal para pruebas; cuando esté Caddy se quita
+      - "3000:3000"
+
+networks:
+  default:
+    name: almitel
+    external: true
