@@ -24,3 +24,8 @@ services:
 volumes:
   ldap_var:
   ldap_etc:
+
+networks:
+  default:
+    name: almitel
+    external: true

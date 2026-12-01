@@ -1,0 +1,49 @@
+x-mongo: &mongo
+  image: mongo:8.2
+  restart: unless-stopped
+  command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--keyFile", "/etc/mongo/keyfile"]
+  healthcheck:
+    test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+
+services:
+  mongo1:
+    <<: *mongo
+    container_name: mongo1
+    hostname: mongo1
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo1_data:/data/db
+      - ./mongo-keyfile:/etc/mongo/keyfile:ro
+
+  mongo2:
+    <<: *mongo
+    container_name: mongo2
+    hostname: mongo2
+    volumes:
+      - mongo2_data:/data/db
+      - ./mongo-keyfile:/etc/mongo/keyfile:ro
+
+  mongo3:
+    <<: *mongo
+    container_name: mongo3
+    hostname: mongo3
+    volumes:
+      - mongo3_data:/data/db
+      - ./mongo-keyfile:/etc/mongo/keyfile:ro
+
+volumes:
+  mongo1_data:
+  mongo2_data:
+  mongo3_data:
+
+networks:
+  default:
+    name: almitel
+    external: true

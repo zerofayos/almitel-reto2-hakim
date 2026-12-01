@@ -1,0 +1,1 @@
+- 01/12: Arreglado AVX (VBS de Windows). MongoDB replica set de 3 nodos con keyfile, usuario rocketchat y prueba de failover OK
