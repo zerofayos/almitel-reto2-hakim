@@ -1,2 +1,3 @@
 - 01/12: Arreglado AVX (VBS de Windows). MongoDB replica set de 3 nodos con keyfile, usuario rocketchat y prueba de failover OK
 - 01/12: Rocket.chat 8.5.0 con MongoDB. Login con LDAP (LDAPS + grupo chat-users) configurado por script. Arreglados ppolicy, Base DN y 2FA por email
+- 02/12: Caddy 2.10: web https://www.almitel.lan y proxy HTTPS de Rocket.chat (https://chat.almitel.lan) con la CA propia. Puerto 3000 cerrado. Cabeceras de seguridad y redirección HTTP->HTTPS

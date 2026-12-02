@@ -1,0 +1,27 @@
+# Cabeceras de seguridad comunes
+(seguridad) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
+# Servidor web de la empresa
+www.almitel.lan, almitel.lan {
+	tls /certs/web.crt /certs/web.key
+	import seguridad
+	root * /srv/www
+	file_server
+	log
+}
+
+# Proxy inverso HTTPS hacia Rocket.chat
+chat.almitel.lan {
+	tls /certs/web.crt /certs/web.key
+	import seguridad
+	reverse_proxy rocketchat:3000
+	log
+}
