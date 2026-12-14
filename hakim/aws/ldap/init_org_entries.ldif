@@ -1,0 +1,63 @@
+# Usuarios y grupo de AlmiTel (se cargan solos al arrancar el contenedor).
+# Las contraseñas salen de las variables de entorno LDAP_USERS_PW y LDAP_SVC_PW de la tarea.
+
+# Usuarios del equipo
+dn: uid=hakim,ou=Internal,ou=Users,dc=almitel,dc=lan
+objectClass: inetOrgPerson
+uid: hakim
+cn: Hakim
+sn: Hakim
+mail: hakim@almitel.lan
+userPassword: ${LDAP_USERS_PW}
+
+dn: uid=pove,ou=Internal,ou=Users,dc=almitel,dc=lan
+objectClass: inetOrgPerson
+uid: pove
+cn: Pove
+sn: Pove
+mail: pove@almitel.lan
+userPassword: ${LDAP_USERS_PW}
+
+dn: uid=unai,ou=Internal,ou=Users,dc=almitel,dc=lan
+objectClass: inetOrgPerson
+uid: unai
+cn: Unai
+sn: Unai
+mail: unai@almitel.lan
+userPassword: ${LDAP_USERS_PW}
+
+dn: uid=gorka,ou=Internal,ou=Users,dc=almitel,dc=lan
+objectClass: inetOrgPerson
+uid: gorka
+cn: Gorka
+sn: Gorka
+mail: gorka@almitel.lan
+userPassword: ${LDAP_USERS_PW}
+
+dn: uid=markel,ou=Internal,ou=Users,dc=almitel,dc=lan
+objectClass: inetOrgPerson
+uid: markel
+cn: Markel
+sn: Markel
+mail: markel@almitel.lan
+userPassword: ${LDAP_USERS_PW}
+
+# Cuenta de servicio de Rocket.chat (solo lectura)
+dn: uid=svc-rocketchat,ou=TechnicalAccounts,ou=Users,dc=almitel,dc=lan
+objectClass: inetOrgPerson
+uid: svc-rocketchat
+cn: svc-rocketchat
+sn: Service
+description: Cuenta de solo lectura para la validacion LDAP de Rocket.chat
+userPassword: ${LDAP_SVC_PW}
+
+# Grupo con acceso al chat
+dn: cn=chat-users,ou=Groups,dc=almitel,dc=lan
+objectClass: groupOfNames
+cn: chat-users
+description: Usuarios con acceso a Rocket.chat
+member: uid=hakim,ou=Internal,ou=Users,dc=almitel,dc=lan
+member: uid=pove,ou=Internal,ou=Users,dc=almitel,dc=lan
+member: uid=unai,ou=Internal,ou=Users,dc=almitel,dc=lan
+member: uid=gorka,ou=Internal,ou=Users,dc=almitel,dc=lan
+member: uid=markel,ou=Internal,ou=Users,dc=almitel,dc=lan
